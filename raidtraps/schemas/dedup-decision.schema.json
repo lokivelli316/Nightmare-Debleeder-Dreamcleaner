@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raid.family/schemas/raidtraps/dedup-decision.schema.json",
+  "title": "raidtraps dedup decision",
+  "description": "The four-signal dedup judgment that MUST be emitted before a new trap is created.",
+  "type": "object",
+  "required": ["decision_id", "candidate", "matched_traps", "signals", "decision", "rationale", "at"],
+  "additionalProperties": false,
+  "properties": {
+    "decision_id": { "type": "string", "minLength": 1 },
+    "run_id": { "type": "string" },
+    "at": { "type": "string", "format": "date-time" },
+    "candidate": {
+      "type": "object",
+      "required": ["title", "root_cause", "shared_mechanism", "affected_component_family", "failure_signature"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "type": "string" },
+        "root_cause": { "type": "string" },
+        "shared_mechanism": { "type": "string" },
+        "affected_component_family": { "type": "array", "items": { "type": "string" } },
+        "failure_signature": { "type": "string" }
+      }
+    },
+    "matched_traps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["trap_id", "signals"],
+        "additionalProperties": false,
+        "properties": {
+          "trap_id": { "type": "string", "pattern": "^TRAP-\\d{4}$" },
+          "signals": {
+            "type": "object",
+            "required": ["root_cause_match", "shared_mechanism_match", "component_family_match", "failure_signature_match"],
+            "additionalProperties": false,
+            "properties": {
+              "root_cause_match": { "type": "boolean" },
+              "shared_mechanism_match": { "type": "boolean" },
+              "component_family_match": { "type": "boolean" },
+              "failure_signature_match": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    },
+    "signals": {
+      "type": "object",
+      "required": ["root_cause_match", "shared_mechanism_match", "component_family_match", "failure_signature_match"],
+      "additionalProperties": false,
+      "properties": {
+        "root_cause_match": { "type": "boolean" },
+        "shared_mechanism_match": { "type": "boolean" },
+        "component_family_match": { "type": "boolean" },
+        "failure_signature_match": { "type": "boolean" }
+      }
+    },
+    "decision": {
+      "type": "string",
+      "enum": ["append_existing", "new_trap", "link_relative"]
+    },
+    "target_trap_id": {
+      "type": ["string", "null"],
+      "pattern": "^TRAP-\\d{4}$"
+    },
+    "possible_relatives": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^TRAP-\\d{4}$" }
+    },
+    "rationale": { "type": "string", "minLength": 1 }
+  }
+}

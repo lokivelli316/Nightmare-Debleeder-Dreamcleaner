@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raid.family/schemas/raidspray/recovery-state.schema.json",
+  "title": "raidspray interrupted-run recovery state",
+  "type": "object",
+  "required": [
+    "run_id", "resume_index", "completed_phases", "pending_phases",
+    "invalidated_evidence", "open_bugs", "last_green_evidence_hashes",
+    "next_required_action"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "run_id": { "type": "string" },
+    "resume_index": { "type": "integer", "minimum": 0 },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "completed_phases": {
+      "type": "array", "items": { "type": "integer", "minimum": 1, "maximum": 20 }
+    },
+    "pending_phases": {
+      "type": "array", "items": { "type": "integer", "minimum": 1, "maximum": 20 }
+    },
+    "invalidated_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["evidence_hash", "reason"],
+        "additionalProperties": false,
+        "properties": {
+          "evidence_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "source_changed_after_verification",
+              "test_definition_changed",
+              "test_runner_crash",
+              "malformed_output",
+              "dependency_lost",
+              "refactor_moved_surface",
+              "concurrent_edit",
+              "rollback_failure",
+              "receipt_stale"
+            ]
+          },
+          "detail": { "type": "string" }
+        }
+      }
+    },
+    "open_bugs": {
+      "type": "array", "items": { "type": "string" }
+    },
+    "last_green_evidence_hashes": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+    },
+    "next_required_action": {
+      "type": "string", "minLength": 1,
+      "description": "Exactly one of the 20 phases to resume at, plus concrete command or read target."
+    },
+    "notes": { "type": "string" }
+  }
+}

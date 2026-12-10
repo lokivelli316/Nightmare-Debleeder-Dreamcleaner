@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raid.family/schemas/raidtraps/history-event.schema.json",
+  "title": "raidtraps history event (one line of history.jsonl)",
+  "type": "object",
+  "required": ["event_id", "event", "trap_id", "at", "payload"],
+  "additionalProperties": false,
+  "properties": {
+    "event_id": { "type": "string", "minLength": 1 },
+    "event": {
+      "type": "string",
+      "enum": [
+        "trap_created",
+        "occurrence_appended",
+        "source_moved",
+        "state_changed",
+        "false_positive_classified",
+        "false_positive_reversed",
+        "dedup_decision",
+        "superseded",
+        "retired",
+        "regression_added",
+        "fix_recorded",
+        "verification_refreshed",
+        "uncertainty_changed"
+      ]
+    },
+    "trap_id": { "type": "string", "pattern": "^TRAP-\\d{4}$" },
+    "run_id": { "type": ["string", "null"] },
+    "at": { "type": "string", "format": "date-time" },
+    "payload": { "type": "object" }
+  }
+}

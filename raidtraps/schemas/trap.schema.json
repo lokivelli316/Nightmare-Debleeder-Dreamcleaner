@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RaidTrap",
+  "type": "object",
+  "required": [
+    "trap_id",
+    "title",
+    "bug_family",
+    "root_cause",
+    "affected_components",
+    "evidence",
+    "status"
+  ],
+  "properties": {
+    "trap_id": {
+      "type": "string",
+      "pattern": "^TRAP-[A-Za-z0-9._-]+$"
+    },
+    "title": {
+      "type": "string"
+    },
+    "bug_family": {
+      "type": "string"
+    },
+    "root_cause": {
+      "type": "string"
+    },
+    "affected_components": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "severity": {
+      "enum": [
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "CRITICAL",
+        "UNKNOWN"
+      ]
+    },
+    "origin": {
+      "enum": [
+        "DETERMINISTIC",
+        "HEURISTIC",
+        "MIXED",
+        "UNKNOWN"
+      ]
+    },
+    "reproduction": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "expected": {
+      "type": "string"
+    },
+    "observed": {
+      "type": "string"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source_locations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "shared_mechanism": {
+      "type": "string"
+    },
+    "likely_sibling_locations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "bug_hop_search": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "fix_history": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "original_retest": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "neighbor_retest": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "regression_added": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "false_positive_history": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "last_verified_commit": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "ACTIVE",
+        "RESOLVED",
+        "SUPERSEDED",
+        "RETIRED",
+        "FALSE_POSITIVE",
+        "STALE_REVERIFY",
+        "UNKNOWN"
+      ]
+    },
+    "uncertainty": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

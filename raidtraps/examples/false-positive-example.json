@@ -1,0 +1,55 @@
+{
+  "trap_id": "TRAP-0099",
+  "title": "Suspect race between invoice create and invoice list cache invalidation",
+  "bug_family": ["concurrency_race"],
+  "root_cause": "Suspected race: cache invalidated after DB write but before response; a concurrent list could return stale",
+  "affected_components": ["src/billing/cache.py", "src/billing/invoice_controller.py"],
+  "severity": "medium",
+  "impact": "Potentially stale invoice list for up to cache TTL",
+  "origin": "heuristic",
+  "reproduction": "Attempted: create + immediate list under high concurrency",
+  "expected": "eventual consistency within cache TTL",
+  "observed": "no observation beyond cache TTL; cache key includes tenant + monotonic version; race window does not exist",
+  "evidence": [
+    { "kind": "test_result", "ref": "T-RACE-PROBE-01", "at": "2025-05-01T10:00:00Z" },
+    { "kind": "test_result", "ref": "T-RACE-PROBE-02", "at": "2025-05-01T10:05:00Z" }
+  ],
+  "source_locations": [
+    { "file": "src/billing/cache.py", "line": 88, "symbol": "invalidate_invoice" }
+  ],
+  "history_source_locations": [],
+  "shared_mechanism": "shared_mutable_resource",
+  "likely_sibling_locations": [],
+  "bug_hop_search_history": [],
+  "fix_history": [],
+  "original_failure_retest": null,
+  "neighbor_retest": null,
+  "regression_added": [],
+  "false_positive_history": [
+    {
+      "why": "Cache key includes monotonic version per tenant; invalidation happens synchronously before response; probes T-RACE-PROBE-01/02 could not observe staleness beyond TTL and could not construct a scenario where the invalidate ran after the read",
+      "evidence": ["T-RACE-PROBE-01", "T-RACE-PROBE-02", "cache.py L88-104 review"],
+      "run_id": "rs-2025-05-01-0004",
+      "source_version": "0.9.1",
+      "classified_at": "2025-05-01T10:30:00Z",
+      "reversed_at": null,
+      "reversal_evidence": []
+    }
+  ],
+  "last_verified_commit": "4d1e0a77",
+  "last_verified_version": "0.9.1",
+  "run_ids": ["rs-2025-04-20-0002", "rs-2025-05-01-0004"],
+  "timestamps": {
+    "created_at": "2025-04-20T11:00:00Z",
+    "updated_at": "2025-05-01T10:30:00Z",
+    "last_verified_at": "2025-05-01T10:30:00Z"
+  },
+  "uncertainty": {
+    "level": "low",
+    "note": "heuristic origin but deterministically disproven by two independent probe runs"
+  },
+  "state": "FALSE_POSITIVE",
+  "supersedes": [],
+  "superseded_by": null,
+  "possible_relatives": []
+}

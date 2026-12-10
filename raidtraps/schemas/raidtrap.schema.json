@@ -1,0 +1,229 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raid.family/schemas/raidtraps/raidtrap.schema.json",
+  "title": "raidtrap record",
+  "type": "object",
+  "required": [
+    "trap_id", "title", "bug_family", "root_cause", "affected_components",
+    "severity", "impact", "origin", "reproduction", "expected", "observed",
+    "evidence", "source_locations", "shared_mechanism", "likely_sibling_locations",
+    "bug_hop_search_history", "fix_history", "original_failure_retest",
+    "neighbor_retest", "regression_added", "false_positive_history",
+    "last_verified_commit", "run_ids", "timestamps", "uncertainty", "state"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "trap_id": { "type": "string", "pattern": "^TRAP-\\d{4}$" },
+    "title": { "type": "string", "minLength": 1 },
+    "bug_family": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": [
+          "architecture", "regression", "historical", "security",
+          "state_persistence", "api_schema", "ui_backend_wiring",
+          "migration", "path_filesystem", "concurrency_race",
+          "validation_input", "permission_auth",
+          "cleanup_rollback_idempotency_retry",
+          "placeholder_mock_silent_fallback"
+        ]
+      }
+    },
+    "root_cause": { "type": "string", "minLength": 1 },
+    "affected_components": {
+      "type": "array", "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "severity": { "type": "string", "enum": ["critical", "high", "medium", "low", "info"] },
+    "impact": { "type": "string", "minLength": 1 },
+    "origin": { "type": "string", "enum": ["deterministic", "heuristic"] },
+    "reproduction": { "type": "string", "minLength": 1 },
+    "expected": { "type": "string" },
+    "observed": { "type": "string" },
+    "evidence": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["kind", "ref"],
+        "additionalProperties": false,
+        "properties": {
+          "kind": { "type": "string", "enum": ["test_result", "receipt_hash", "log", "diff", "run", "commit"] },
+          "ref": { "type": "string" },
+          "at": { "type": "string", "format": "date-time" }
+        }
+      }
+    },
+    "source_locations": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["file"],
+        "additionalProperties": false,
+        "properties": {
+          "file": { "type": "string", "minLength": 1 },
+          "line": { "type": "integer", "minimum": 1 },
+          "symbol": { "type": "string" }
+        }
+      }
+    },
+    "history_source_locations": {
+      "type": "array", "default": [],
+      "items": {
+        "type": "object",
+        "required": ["file", "moved_to", "recorded_at"],
+        "additionalProperties": false,
+        "properties": {
+          "file": { "type": "string" },
+          "line": { "type": "integer", "minimum": 1 },
+          "symbol": { "type": "string" },
+          "moved_to": { "type": "string", "minLength": 1 },
+          "recorded_at": { "type": "string", "format": "date-time" },
+          "run_id": { "type": "string" }
+        }
+      }
+    },
+    "shared_mechanism": {
+      "type": "string",
+      "enum": [
+        "shared_guard", "shared_validator", "shared_schema",
+        "shared_mutable_resource", "shared_handler", "shared_persistence_key",
+        "shared_migration", "shared_path_logic", "shared_fallback",
+        "shared_stub", "shared_ui_backend_contract", "shared_api_shape",
+        "other"
+      ]
+    },
+    "likely_sibling_locations": {
+      "type": "array", "default": [],
+      "items": { "type": "string" }
+    },
+    "bug_hop_search_history": {
+      "type": "array", "default": [],
+      "items": {
+        "type": "object",
+        "required": ["graph_id", "run_id"],
+        "additionalProperties": false,
+        "properties": {
+          "graph_id": { "type": "string" },
+          "run_id": { "type": "string" },
+          "at": { "type": "string", "format": "date-time" }
+        }
+      }
+    },
+    "fix_history": {
+      "type": "array", "default": [],
+      "items": {
+        "type": "object",
+        "required": ["fix_id", "run_id", "applied_at"],
+        "additionalProperties": false,
+        "properties": {
+          "fix_id": { "type": "string" },
+          "run_id": { "type": "string" },
+          "applied_at": { "type": "string", "format": "date-time" },
+          "receipt_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "summary": { "type": "string" }
+        }
+      }
+    },
+    "original_failure_retest": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "test_id": { "type": "string" },
+        "status": { "type": "string", "enum": ["pass", "fail", "skip", "not_run", "error"] },
+        "run_id": { "type": "string" },
+        "at": { "type": "string", "format": "date-time" },
+        "evidence_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "neighbor_retest": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "test_ids": { "type": "array", "items": { "type": "string" } },
+        "status": { "type": "string", "enum": ["pass", "fail", "skip", "not_run", "error"] },
+        "run_id": { "type": "string" },
+        "at": { "type": "string", "format": "date-time" },
+        "evidence_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "regression_added": {
+      "type": "array", "default": [],
+      "items": { "type": "string" }
+    },
+    "false_positive_history": {
+      "type": "array", "default": [],
+      "items": {
+        "type": "object",
+        "required": ["why", "evidence", "run_id", "classified_at"],
+        "additionalProperties": false,
+        "properties": {
+          "why": { "type": "string", "minLength": 1 },
+          "evidence": { "type": "array", "items": { "type": "string" } },
+          "run_id": { "type": "string" },
+          "source_version": { "type": "string" },
+          "classified_at": { "type": "string", "format": "date-time" },
+          "reversed_at": { "type": ["string", "null"], "format": "date-time" },
+          "reversal_evidence": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "last_verified_commit": { "type": "string", "minLength": 1 },
+    "last_verified_version": { "type": "string" },
+    "run_ids": {
+      "type": "array", "minItems": 1,
+      "items": { "type": "string" }
+    },
+    "timestamps": {
+      "type": "object",
+      "required": ["created_at", "updated_at"],
+      "additionalProperties": false,
+      "properties": {
+        "created_at": { "type": "string", "format": "date-time" },
+        "updated_at": { "type": "string", "format": "date-time" },
+        "last_verified_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "uncertainty": {
+      "type": "object",
+      "required": ["level"],
+      "additionalProperties": false,
+      "properties": {
+        "level": { "type": "string", "enum": ["low", "medium", "high"] },
+        "note": { "type": "string" }
+      }
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "ACTIVE", "RESOLVED", "SUPERSEDED", "RETIRED",
+        "FALSE_POSITIVE", "STALE_REVERIFY", "UNKNOWN"
+      ]
+    },
+    "supersedes": {
+      "type": "array", "default": [],
+      "items": { "type": "string", "pattern": "^TRAP-\\d{4}$" }
+    },
+    "superseded_by": {
+      "type": ["string", "null"],
+      "pattern": "^TRAP-\\d{4}$"
+    },
+    "possible_relatives": {
+      "type": "array", "default": [],
+      "items": { "type": "string", "pattern": "^TRAP-\\d{4}$" }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "state": { "const": "SUPERSEDED" } } },
+      "then": { "required": ["superseded_by"] }
+    },
+    {
+      "if": { "properties": { "state": { "const": "FALSE_POSITIVE" } } },
+      "then": {
+        "properties": {
+          "false_positive_history": { "minItems": 1 }
+        }
+      }
+    }
+  ]
+}

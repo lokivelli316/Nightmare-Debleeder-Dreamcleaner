@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raid.family/schemas/raidspray/invocation.schema.json",
+  "title": "raidspray invocation",
+  "type": "object",
+  "required": [
+    "skill", "version", "run_id", "workspace_root",
+    "authorized_source_roots", "acceptance_claims", "raidtraps_root"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "skill": { "const": "raidspray" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "run_id": { "type": "string", "pattern": "^rs-\\d{4}-\\d{2}-\\d{2}-\\d{4,}$" },
+    "resume_index": { "type": "integer", "minimum": 0, "default": 0 },
+    "agent_role": {
+      "type": "string",
+      "enum": ["builder_self", "reviewer", "ci_gate", "router"],
+      "default": "builder_self"
+    },
+    "workspace_root": { "type": "string", "minLength": 1 },
+    "authorized_source_roots": {
+      "type": "array", "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "forbidden_targets": {
+      "type": "array", "default": [],
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "sample_mode": {
+      "oneOf": [
+        { "type": "null" },
+        { "const": "RAIDSPRAY_SAMPLE_MODE" }
+      ]
+    },
+    "acceptance_claims": {
+      "type": "array", "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "raidtraps_root": { "type": "string", "minLength": 1 },
+    "test_commands": {
+      "type": "object",
+      "additionalProperties": { "type": "string" },
+      "properties": {
+        "unit": { "type": "string" },
+        "integration": { "type": "string" },
+        "regression": { "type": "string" }
+      }
+    },
+    "expected_terminal": {
+      "type": "string",
+      "enum": [
+        "PASS", "PASS_SAMPLED", "HOLD_BUGS_FOUND", "HOLD_FIX_UNVERIFIED",
+        "HOLD_REGRESSION", "HOLD_INCOMPLETE_SCOPE", "HOLD_UNTESTABLE",
+        "RAIDSPRAY_DENIED"
+      ]
+    }
+  }
+}

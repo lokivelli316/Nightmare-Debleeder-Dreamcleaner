@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raid.family/schemas/raidspray/bug-finding.schema.json",
+  "title": "raidspray bug finding",
+  "type": "object",
+  "required": ["bug_id", "title", "bug_classes", "provenance", "severity", "state", "observed_at"],
+  "additionalProperties": false,
+  "properties": {
+    "bug_id": { "type": "string", "pattern": "^BUG-[A-Z0-9-]+$" },
+    "title": { "type": "string", "minLength": 1 },
+    "bug_classes": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": [
+          "missing_wiring", "dead_wiring", "partial_wiring",
+          "stale_state", "stale_reference", "stale_import",
+          "bad_assumption", "incomplete_error_handling",
+          "permissions_auth", "path_mistake",
+          "race_condition", "malformed_input",
+          "dead_button_event_wiring", "unhandled_branch",
+          "inconsistent_api", "schema_mismatch",
+          "regression", "weak_test_false_pass",
+          "old_new_coexistence", "placeholder_surviving",
+          "missing_persistence_restart", "layer_mismatch",
+          "ui_backend_disagreement", "partial_migration",
+          "silent_fallback", "cleanup_failure", "rollback_failure",
+          "idempotency_failure", "retry_failure"
+        ]
+      }
+    },
+    "provenance": { "type": "string", "enum": ["OBSERVED", "DETERMINISTICALLY_VERIFIED", "INFERRED", "HEURISTIC", "UNVERIFIED"] },
+    "severity": { "type": "string", "enum": ["critical", "high", "medium", "low", "info"] },
+    "state": { "type": "string", "enum": ["open", "fixed", "wontfix", "false_positive"] },
+    "observed_at": { "type": "string", "format": "date-time" },
+    "source_locations": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["file"],
+        "additionalProperties": false,
+        "properties": {
+          "file": { "type": "string", "minLength": 1 },
+          "line": { "type": "integer", "minimum": 1 },
+          "symbol": { "type": "string" }
+        }
+      }
+    },
+    "reproduction": { "type": "string", "minLength": 1 },
+    "expected": { "type": "string" },
+    "observed": { "type": "string" },
+    "evidence_test_ids": {
+      "type": "array", "default": [],
+      "items": { "type": "string" }
+    },
+    "raidtrap_id": { "type": "string", "pattern": "^TRAP-\\d{4}$" },
+    "shared_mechanism": { "type": "string" },
+    "related_bug_ids": {
+      "type": "array", "default": [],
+      "items": { "type": "string" }
+    }
+  }
+}

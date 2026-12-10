@@ -1,0 +1,247 @@
+{
+  "run_id": "rs-2025-06-14-0008",
+  "skill": "raidspray",
+  "version": "1.0.0",
+  "run_started_at": "2025-06-14T11:00:00Z",
+  "run_finished_at": "2025-06-14T11:31:00Z",
+  "source_access": {
+    "decision": "granted",
+    "evaluated_at": "2025-06-14T11:00:02Z",
+    "evidence": [
+      { "root": "/repo/src", "readable": true, "sample_path": "/repo/src/billing/invoice_controller.py" },
+      { "root": "/repo/tests", "readable": true, "sample_path": "/repo/tests/integration/test_invoices.py" }
+    ]
+  },
+  "scope": {
+    "mode": "full",
+    "included_scope": [
+      { "kind": "directory", "value": "/repo/src/billing" },
+      { "kind": "directory", "value": "/repo/tests" }
+    ],
+    "excluded_scope": [
+      {
+        "kind": "third_party_service",
+        "value": "https://payments.provider.example",
+        "reason": "external_dependency_out_of_scope"
+      }
+    ],
+    "selection_basis": "full_tree",
+    "coverage_limitations": [
+      "external payment provider mocked by local test double; provider itself is out of scope"
+    ]
+  },
+  "test_plan_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "phase_records": [
+    { "phase": "1.scope_lock", "status": "complete" },
+    { "phase": "2.source_access_gate", "status": "complete" },
+    { "phase": "3.recover_build_intent", "status": "complete" },
+    { "phase": "4.implementation_inventory", "status": "complete" },
+    { "phase": "5.requirement_to_implementation_diff", "status": "complete" },
+    { "phase": "6.static_inspection", "status": "complete" },
+    { "phase": "7.first_path_verification", "status": "complete" },
+    { "phase": "8.second_path_verification", "status": "complete" },
+    { "phase": "9.negative_testing", "status": "complete" },
+    { "phase": "10.boundary_testing", "status": "complete" },
+    { "phase": "11.failure_injection", "status": "complete" },
+    { "phase": "12.bug_classification", "status": "complete" },
+    { "phase": "13.bug_hop", "status": "complete" },
+    { "phase": "14.fix", "status": "complete" },
+    { "phase": "15.original_failure_retest", "status": "complete" },
+    { "phase": "16.adjacent_failure_retest", "status": "complete" },
+    { "phase": "17.regression_test", "status": "complete" },
+    { "phase": "18.update_raidtraps", "status": "complete" },
+    { "phase": "19.completion_gate", "status": "complete" },
+    { "phase": "20.execution_receipt", "status": "complete" }
+  ],
+  "test_results": [
+    {
+      "test_id": "T-PRIMARY-CREATE-INVOICE",
+      "kind": "primary",
+      "verification_path": "primary",
+      "status": "pass",
+      "started_at": "2025-06-14T11:05:00Z",
+      "finished_at": "2025-06-14T11:06:10Z",
+      "command": "pytest -q tests/integration/test_invoices.py::test_create_invoice_returns_201",
+      "exit_code": 0,
+      "asserts_observed": ["response.status == 201", "response.json()['id'] is not None"],
+      "target_source_hashes": {
+        "/repo/src/billing/invoice_controller.py": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      },
+      "evidence_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    },
+    {
+      "test_id": "T-SECOND-CREATE-INVOICE",
+      "kind": "second_path",
+      "verification_path": "persistence_re_read",
+      "second_path_of": "T-PRIMARY-CREATE-INVOICE",
+      "status": "pass",
+      "started_at": "2025-06-14T11:07:00Z",
+      "finished_at": "2025-06-14T11:09:20Z",
+      "command": "pytest -q tests/integration/test_invoices_persistence.py::test_created_invoice_persists_and_restarts_survived",
+      "exit_code": 0,
+      "asserts_observed": [
+        "row exists in db immediately after create",
+        "row still exists after process restart",
+        "external provider called exactly once (mock ledger)"
+      ],
+      "target_source_hashes": {
+        "/repo/src/billing/invoice_controller.py": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "/repo/src/billing/invoice_repo.py": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      "evidence_hash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "test_id": "T-HOP-INVOICE-UPDATE-AUTH",
+      "kind": "bug_hop_probe",
+      "status": "fail",
+      "started_at": "2025-06-14T11:12:00Z",
+      "finished_at": "2025-06-14T11:12:40Z",
+      "command": "pytest -q tests/integration/test_invoices.py::test_update_invoice_requires_owner",
+      "exit_code": 1,
+      "asserts_observed": ["expected 403 for non-owner, got 200"],
+      "target_source_hashes": {
+        "/repo/src/billing/invoice_controller.py": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      },
+      "evidence_hash": "1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "test_id": "T-ORIGINAL-RETEST-CREATE-INVOICE",
+      "kind": "original_retest",
+      "status": "pass",
+      "started_at": "2025-06-14T11:22:00Z",
+      "finished_at": "2025-06-14T11:23:10Z",
+      "command": "pytest -q tests/integration/test_invoices.py::test_create_invoice_returns_201",
+      "exit_code": 0,
+      "evidence_hash": "2222222222222222222222222222222222222222222222222222222222222222"
+    },
+    {
+      "test_id": "T-NEIGHBOR-RETEST-UPDATE-AUTH",
+      "kind": "neighbor_retest",
+      "status": "pass",
+      "started_at": "2025-06-14T11:24:00Z",
+      "finished_at": "2025-06-14T11:25:00Z",
+      "command": "pytest -q tests/integration/test_invoices.py::test_update_invoice_requires_owner",
+      "exit_code": 0,
+      "evidence_hash": "3333333333333333333333333333333333333333333333333333333333333333"
+    }
+  ],
+  "verification_pairs": [
+    {
+      "surface": "POST /invoices",
+      "primary_test_id": "T-PRIMARY-CREATE-INVOICE",
+      "second_test_id": "T-SECOND-CREATE-INVOICE",
+      "difference_axis": ["persistence_re_read", "process_restart"],
+      "materially_different": true,
+      "invalidation_attempt": "attempted to invalidate primary via cold process + direct DB re-read",
+      "primary_result_id": "T-PRIMARY-CREATE-INVOICE",
+      "second_result_id": "T-SECOND-CREATE-INVOICE"
+    }
+  ],
+  "bug_findings": [
+    {
+      "bug_id": "BUG-AUTH-001",
+      "title": "PATCH /invoices/:id missing owner authorization check",
+      "bug_classes": ["permissions_auth", "missing_wiring"],
+      "provenance": "OBSERVED",
+      "severity": "high",
+      "state": "fixed",
+      "observed_at": "2025-06-14T11:12:40Z",
+      "source_locations": [
+        { "file": "/repo/src/billing/invoice_controller.py", "line": 142, "symbol": "patch_invoice" }
+      ],
+      "reproduction": "PUT with body {} as user B against invoice owned by user A returned 200",
+      "expected": "403 for non-owner",
+      "observed": "200 with mutated invoice",
+      "evidence_test_ids": ["T-HOP-INVOICE-UPDATE-AUTH"],
+      "raidtrap_id": "TRAP-0001",
+      "shared_mechanism": "shared auth guard absent across PATCH/DELETE/GET on /invoices/:id",
+      "related_bug_ids": []
+    }
+  ],
+  "bug_hop_graphs": [
+    {
+      "graph_id": "HOP-2025-06-14-0008",
+      "origin_bug_id": "BUG-AUTH-001",
+      "nodes": [
+        { "node_id": "n0", "kind": "origin_bug", "target": "PATCH /invoices/:id", "bug_id": "BUG-AUTH-001", "result": "new_bug" },
+        { "node_id": "n1", "kind": "adjacent_check", "target": "PUT /invoices/:id", "probe_test_id": "T-HOP-INVOICE-PUT-AUTH", "result": "clean" },
+        { "node_id": "n2", "kind": "adjacent_check", "target": "DELETE /invoices/:id", "probe_test_id": "T-HOP-INVOICE-DELETE-AUTH", "result": "clean" },
+        { "node_id": "n3", "kind": "adjacent_check", "target": "GET /invoices/:id (list-by-id)", "probe_test_id": "T-HOP-INVOICE-GET-AUTH", "result": "clean" }
+      ],
+      "edges": [
+        { "from": "n0", "to": "n1", "shared_mechanism": "shared_guard" },
+        { "from": "n0", "to": "n2", "shared_mechanism": "shared_guard" },
+        { "from": "n0", "to": "n3", "shared_mechanism": "shared_guard" }
+      ]
+    }
+  ],
+  "fix_records": [
+    {
+      "fix_id": "FIX-2025-06-14-0008",
+      "bug_id": "BUG-AUTH-001",
+      "applied_at": "2025-06-14T11:20:00Z",
+      "diff_files": [
+        {
+          "file": "/repo/src/billing/invoice_controller.py",
+          "before_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "after_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+          "summary": "call require_owner_guard(invoice, request.user) at top of patch_invoice"
+        }
+      ],
+      "rationale": "other /invoices/:id methods already call require_owner_guard; PATCH was the only sibling omitted",
+      "original_retest_test_id": "T-ORIGINAL-RETEST-CREATE-INVOICE",
+      "neighbor_retest_test_ids": ["T-NEIGHBOR-RETEST-UPDATE-AUTH"],
+      "regression_added_test_ids": ["T-REGRESSION-INVOICE-AUTH"],
+      "retest_status": "all_pass"
+    }
+  ],
+  "regression_results": [
+    {
+      "regression_id": "REG-2025-06-14-0008",
+      "suite": "tests/regression",
+      "status": "pass",
+      "tests_run": 214,
+      "tests_passed": 214,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "started_at": "2025-06-14T11:26:00Z",
+      "finished_at": "2025-06-14T11:30:00Z",
+      "trap_families_covered": ["TRAP-0001"],
+      "evidence_hash": "5555555555555555555555555555555555555555555555555555555555555555"
+    }
+  ],
+  "raidtraps_touched": ["TRAP-0001"],
+  "completion_gate": {
+    "gate_id": "GATE-2025-06-14-0008",
+    "evaluated_at": "2025-06-14T11:30:30Z",
+    "source_access_granted": true,
+    "all_surfaces_double_verified": true,
+    "no_open_bugs": true,
+    "all_fixes_retested": true,
+    "regression_green": true,
+    "evidence_current": true,
+    "sample_mode": false,
+    "raidtraps_updated": true,
+    "result": "PASS",
+    "blocking_reasons": []
+  },
+  "terminal_state": "PASS",
+  "evidence_hashes": {
+    "/repo/src/billing/invoice_controller.py": "4444444444444444444444444444444444444444444444444444444444444444",
+    "/repo/src/billing/invoice_repo.py": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+  },
+  "recovery_state": {
+    "run_id": "rs-2025-06-14-0008",
+    "resume_index": 0,
+    "updated_at": "2025-06-14T11:30:30Z",
+    "completed_phases": [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],
+    "pending_phases": [],
+    "invalidated_evidence": [],
+    "open_bugs": [],
+    "last_green_evidence_hashes": {
+      "/repo/src/billing/invoice_controller.py": "4444444444444444444444444444444444444444444444444444444444444444"
+    },
+    "next_required_action": "none"
+  },
+  "receipt_hash": "6666666666666666666666666666666666666666666666666666666666666666"
+}

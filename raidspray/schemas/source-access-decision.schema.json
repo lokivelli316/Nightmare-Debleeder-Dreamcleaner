@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raid.family/schemas/raidspray/source-access-decision.schema.json",
+  "title": "raidspray source-access decision",
+  "type": "object",
+  "required": ["decision", "evaluated_at", "evidence"],
+  "additionalProperties": false,
+  "properties": {
+    "decision": { "type": "string", "enum": ["granted", "denied"] },
+    "denial_code": {
+      "type": "string",
+      "const": "RAIDSPRAY_DENIED: SOURCE_CODE_UNAVAILABLE"
+    },
+    "denial_reason": {
+      "type": "string",
+      "enum": [
+        "no_source_roots_authorized",
+        "source_roots_unreadable",
+        "only_black_box_target",
+        "only_external_target",
+        "caller_requested_limited_mode",
+        "caller_requested_url_target_mode"
+      ]
+    },
+    "evaluated_at": { "type": "string", "format": "date-time" },
+    "evidence": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["root", "readable"],
+        "additionalProperties": false,
+        "properties": {
+          "root": { "type": "string" },
+          "readable": { "type": "boolean" },
+          "sample_path": { "type": "string" },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "decision": { "const": "denied" } } },
+      "then": { "required": ["denial_code", "denial_reason"] }
+    }
+  ]
+}

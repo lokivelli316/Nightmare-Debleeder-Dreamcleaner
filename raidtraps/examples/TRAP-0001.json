@@ -1,0 +1,42 @@
+{
+  "trap_id": "TRAP-0001",
+  "title": "Restart loses accepted state",
+  "bug_family": "state-persistence",
+  "root_cause": "write path updates memory but not durable store",
+  "affected_components": [
+    "src/state",
+    "src/api/status"
+  ],
+  "severity": "HIGH",
+  "origin": "DETERMINISTIC",
+  "reproduction": [
+    "write accepted state",
+    "restart service",
+    "read state"
+  ],
+  "expected": "accepted state survives restart",
+  "observed": "state returns to default",
+  "evidence": [
+    "raid-0007 second-path restart test"
+  ],
+  "source_locations": [
+    "src/state/store.py"
+  ],
+  "shared_mechanism": "durable-state commit",
+  "likely_sibling_locations": [
+    "src/state/cache.py",
+    "src/api/apply.py"
+  ],
+  "bug_hop_search": [
+    "all callers of commit_state",
+    "restart tests"
+  ],
+  "fix_history": [],
+  "original_retest": null,
+  "neighbor_retest": null,
+  "regression_added": null,
+  "false_positive_history": [],
+  "last_verified_commit": "",
+  "status": "ACTIVE",
+  "uncertainty": []
+}

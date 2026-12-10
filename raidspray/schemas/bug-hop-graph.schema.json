@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raid.family/schemas/raidspray/bug-hop-graph.schema.json",
+  "title": "raidspray bug-hop graph",
+  "type": "object",
+  "required": ["graph_id", "origin_bug_id", "nodes", "edges"],
+  "additionalProperties": false,
+  "properties": {
+    "graph_id": { "type": "string", "pattern": "^HOP-[A-Z0-9-]+$" },
+    "origin_bug_id": { "type": "string" },
+    "nodes": {
+      "type": "array", "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["node_id", "kind", "target"],
+        "additionalProperties": false,
+        "properties": {
+          "node_id": { "type": "string" },
+          "kind": { "type": "string", "enum": ["origin_bug", "adjacent_check"] },
+          "target": { "type": "string", "minLength": 1 },
+          "bug_id": { "type": "string" },
+          "probe_test_id": { "type": "string" },
+          "result": { "type": "string", "enum": ["clean", "new_bug", "not_run", "untestable"] }
+        }
+      }
+    },
+    "edges": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["from", "to", "shared_mechanism"],
+        "additionalProperties": false,
+        "properties": {
+          "from": { "type": "string" },
+          "to": { "type": "string" },
+          "shared_mechanism": {
+            "type": "string",
+            "enum": [
+              "shared_guard", "shared_validator", "shared_schema",
+              "shared_mutable_resource", "shared_handler", "shared_persistence_key",
+              "shared_migration", "shared_path_logic", "shared_fallback",
+              "shared_stub", "shared_ui_backend_contract", "shared_api_shape"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

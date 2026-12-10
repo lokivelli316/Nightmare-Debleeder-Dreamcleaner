@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RaidSpray Run",
+  "type": "object",
+  "required": [
+    "run_id",
+    "scope",
+    "source_access",
+    "verification_pair",
+    "findings",
+    "gate"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "object",
+      "required": [
+        "repository",
+        "included",
+        "excluded"
+      ],
+      "properties": {
+        "repository": {
+          "type": "string"
+        },
+        "included": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excluded": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sample_mode": {
+          "type": "boolean"
+        }
+      }
+    },
+    "source_access": {
+      "type": "object",
+      "required": [
+        "available",
+        "decision"
+      ],
+      "properties": {
+        "available": {
+          "type": "boolean"
+        },
+        "decision": {
+          "enum": [
+            "ALLOWED",
+            "RAIDSPRAY_DENIED: SOURCE_CODE_UNAVAILABLE"
+          ]
+        }
+      }
+    },
+    "verification_pair": {
+      "type": "object",
+      "required": [
+        "first",
+        "second"
+      ],
+      "properties": {
+        "first": {
+          "type": "object"
+        },
+        "second": {
+          "type": "object"
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "finding_id",
+          "provenance_state",
+          "status"
+        ],
+        "properties": {
+          "finding_id": {
+            "type": "string"
+          },
+          "provenance_state": {
+            "enum": [
+              "OBSERVED",
+              "DETERMINISTICALLY_VERIFIED",
+              "INFERRED",
+              "HEURISTIC",
+              "UNVERIFIED"
+            ]
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "gate": {
+      "enum": [
+        "PASS",
+        "HOLD_BUGS_FOUND",
+        "HOLD_FIX_UNVERIFIED",
+        "HOLD_REGRESSION",
+        "HOLD_INCOMPLETE_SCOPE",
+        "HOLD_UNTESTABLE",
+        "RAIDSPRAY_DENIED"
+      ]
+    }
+  }
+}

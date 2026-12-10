@@ -1,0 +1,104 @@
+{
+  "run_id": "rs-2025-06-14-0009",
+  "skill": "raidspray",
+  "version": "1.0.0",
+  "run_started_at": "2025-06-14T12:00:00Z",
+  "run_finished_at": "2025-06-14T12:20:00Z",
+  "source_access": {
+    "decision": "granted",
+    "evaluated_at": "2025-06-14T12:00:02Z",
+    "evidence": [{ "root": "/repo/src", "readable": true }]
+  },
+  "scope": {
+    "mode": "sample",
+    "included_scope": [
+      { "kind": "directory", "value": "/repo/src/billing/invoice_controller.py" },
+      { "kind": "test_surface", "value": "tests/integration/test_invoices.py" }
+    ],
+    "excluded_scope": [
+      { "kind": "directory", "value": "/repo/src/billing/ledger", "reason": "sample_exclusion", "detail": "unchanged in this build" },
+      { "kind": "directory", "value": "/repo/src/identity", "reason": "sample_exclusion", "detail": "unchanged in this build" }
+    ],
+    "selection_basis": "sample_by_acceptance_claim",
+    "coverage_limitations": [
+      "unchanged modules outside the acceptance claim were not audited",
+      "no full-tree guarantees can be made"
+    ]
+  },
+  "test_plan_hash": "7777777777777777777777777777777777777777777777777777777777777777",
+  "phase_records": [
+    { "phase": "1.scope_lock", "status": "complete" },
+    { "phase": "2.source_access_gate", "status": "complete" },
+    { "phase": "3.recover_build_intent", "status": "complete" },
+    { "phase": "4.implementation_inventory", "status": "complete" },
+    { "phase": "5.requirement_to_implementation_diff", "status": "complete" },
+    { "phase": "6.static_inspection", "status": "complete" },
+    { "phase": "7.first_path_verification", "status": "complete" },
+    { "phase": "8.second_path_verification", "status": "complete" },
+    { "phase": "9.negative_testing", "status": "complete" },
+    { "phase": "10.boundary_testing", "status": "complete" },
+    { "phase": "11.failure_injection", "status": "skipped", "reason": "sample mode + scope forbids injection" },
+    { "phase": "12.bug_classification", "status": "complete" },
+    { "phase": "13.bug_hop", "status": "complete" },
+    { "phase": "14.fix", "status": "complete" },
+    { "phase": "15.original_failure_retest", "status": "complete" },
+    { "phase": "16.adjacent_failure_retest", "status": "complete" },
+    { "phase": "17.regression_test", "status": "complete" },
+    { "phase": "18.update_raidtraps", "status": "complete" },
+    { "phase": "19.completion_gate", "status": "complete" },
+    { "phase": "20.execution_receipt", "status": "complete" }
+  ],
+  "test_results": [],
+  "verification_pairs": [],
+  "bug_findings": [],
+  "bug_hop_graphs": [],
+  "fix_records": [],
+  "regression_results": [
+    {
+      "regression_id": "REG-2025-06-14-0009",
+      "suite": "tests/regression",
+      "status": "pass",
+      "tests_run": 40,
+      "tests_passed": 40,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "started_at": "2025-06-14T12:15:00Z",
+      "finished_at": "2025-06-14T12:18:00Z",
+      "trap_families_covered": [],
+      "evidence_hash": "8888888888888888888888888888888888888888888888888888888888888888"
+    }
+  ],
+  "raidtraps_touched": [],
+  "completion_gate": {
+    "gate_id": "GATE-2025-06-14-0009",
+    "evaluated_at": "2025-06-14T12:19:00Z",
+    "source_access_granted": true,
+    "all_surfaces_double_verified": true,
+    "no_open_bugs": true,
+    "all_fixes_retested": true,
+    "regression_green": true,
+    "evidence_current": true,
+    "sample_mode": true,
+    "raidtraps_updated": true,
+    "result": "PASS_SAMPLED",
+    "blocking_reasons": ["sample_mode_scope_limited"]
+  },
+  "terminal_state": "PASS_SAMPLED",
+  "evidence_hashes": {
+    "/repo/src/billing/invoice_controller.py": "9999999999999999999999999999999999999999999999999999999999999999"
+  },
+  "recovery_state": {
+    "run_id": "rs-2025-06-14-0009",
+    "resume_index": 0,
+    "updated_at": "2025-06-14T12:19:00Z",
+    "completed_phases": [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],
+    "pending_phases": [],
+    "invalidated_evidence": [],
+    "open_bugs": [],
+    "last_green_evidence_hashes": {
+      "/repo/src/billing/invoice_controller.py": "9999999999999999999999999999999999999999999999999999999999999999"
+    },
+    "next_required_action": "none"
+  },
+  "receipt_hash": "abababababababababababababababababababababababababababababababab"
+}

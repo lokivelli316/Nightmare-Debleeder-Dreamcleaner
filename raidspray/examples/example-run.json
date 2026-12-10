@@ -1,0 +1,37 @@
+{
+  "run_id": "raid-0001",
+  "scope": {
+    "repository": "example/app",
+    "included": [
+      "src/api",
+      "tests/api"
+    ],
+    "excluded": [
+      "third-party-provider"
+    ],
+    "sample_mode": false
+  },
+  "source_access": {
+    "available": true,
+    "decision": "ALLOWED"
+  },
+  "verification_pair": {
+    "first": {
+      "method": "integration test",
+      "result": "PASS"
+    },
+    "second": {
+      "method": "restart + negative payload test",
+      "result": "FAIL",
+      "finding_id": "BUG-001"
+    }
+  },
+  "findings": [
+    {
+      "finding_id": "BUG-001",
+      "provenance_state": "DETERMINISTICALLY_VERIFIED",
+      "status": "OPEN"
+    }
+  ],
+  "gate": "HOLD_BUGS_FOUND"
+}

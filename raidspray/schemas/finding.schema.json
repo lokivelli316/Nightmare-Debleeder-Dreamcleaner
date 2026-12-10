@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RaidSpray Finding",
+  "type": "object",
+  "required": [
+    "finding_id",
+    "title",
+    "bug_class",
+    "provenance_state",
+    "evidence",
+    "source_locations",
+    "bug_hop",
+    "status"
+  ],
+  "properties": {
+    "finding_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "bug_class": {
+      "type": "string"
+    },
+    "provenance_state": {
+      "enum": [
+        "OBSERVED",
+        "DETERMINISTICALLY_VERIFIED",
+        "INFERRED",
+        "HEURISTIC",
+        "UNVERIFIED"
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source_locations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "bug_hop": {
+      "type": "object",
+      "properties": {
+        "shared_mechanism": {
+          "type": "string"
+        },
+        "adjacent_locations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "fix": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "retest": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "status": {
+      "enum": [
+        "OPEN",
+        "FIXED_UNVERIFIED",
+        "VERIFIED_FIXED",
+        "FALSE_POSITIVE",
+        "HOLD"
+      ]
+    }
+  }
+}

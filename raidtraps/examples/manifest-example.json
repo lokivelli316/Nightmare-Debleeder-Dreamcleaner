@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2025-06-14T11:31:00Z",
+  "source_head": {
+    "commit": "9f2b3c1d",
+    "branch": "main"
+  },
+  "traps": [
+    {
+      "trap_id": "TRAP-0001",
+      "title": "PATCH /invoices/:id missing owner authorization guard",
+      "state": "RESOLVED",
+      "bug_family": ["permission_auth", "ui_backend_wiring"],
+      "affected_components": ["src/billing/invoice_controller.py"],
+      "severity": "high",
+      "updated_at": "2025-06-14T11:30:30Z"
+    },
+    {
+      "trap_id": "TRAP-0002",
+      "title": "Invoice creation stored only in module-level dict; restart loses state",
+      "state": "STALE_REVERIFY",
+      "bug_family": ["state_persistence"],
+      "affected_components": ["src/billing/invoice_repo.py"],
+      "severity": "critical",
+      "updated_at": "2025-06-14T10:05:00Z"
+    }
+  ],
+  "indexes": {
+    "by_state": {
+      "RESOLVED": ["TRAP-0001"],
+      "STALE_REVERIFY": ["TRAP-0002"],
+      "ACTIVE": [],
+      "SUPERSEDED": [],
+      "RETIRED": [],
+      "FALSE_POSITIVE": [],
+      "UNKNOWN": []
+    },
+    "by_component": {
+      "src/billing/invoice_controller.py": ["TRAP-0001"],
+      "src/billing/invoice_repo.py": ["TRAP-0002"]
+    },
+    "by_shared_mechanism": {
+      "shared_guard": ["TRAP-0001"],
+      "shared_persistence_key": ["TRAP-0002"]
+    }
+  },
+  "history_head": {
+    "last_event_id": "01J0TRAP0002STATE",
+    "last_event_at": "2025-06-14T10:05:00Z",
+    "line_count": 6,
+    "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  }
+}

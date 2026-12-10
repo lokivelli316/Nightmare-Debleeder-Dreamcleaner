@@ -1,0 +1,92 @@
+{
+  "run_id": "rs-2025-06-14-0007",
+  "skill": "raidspray",
+  "version": "1.0.0",
+  "run_started_at": "2025-06-14T10:00:00Z",
+  "run_finished_at": "2025-06-14T10:00:02Z",
+  "source_access": {
+    "decision": "denied",
+    "denial_code": "RAIDSPRAY_DENIED: SOURCE_CODE_UNAVAILABLE",
+    "denial_reason": "only_external_target",
+    "evaluated_at": "2025-06-14T10:00:01Z",
+    "evidence": [
+      {
+        "root": "/repo",
+        "readable": false,
+        "notes": "workspace not mounted in this agent sandbox"
+      }
+    ]
+  },
+  "scope": {
+    "mode": "full",
+    "included_scope": [{ "kind": "component", "value": "external.example.com/billing" }],
+    "excluded_scope": [
+      {
+        "kind": "third_party_service",
+        "value": "external.example.com",
+        "reason": "external_dependency_out_of_scope"
+      }
+    ],
+    "selection_basis": "user_declared",
+    "coverage_limitations": ["no local source root authorized"]
+  },
+  "phase_records": [
+    { "phase": "1.scope_lock", "status": "complete", "completed_at": "2025-06-14T10:00:00Z" },
+    { "phase": "2.source_access_gate", "status": "complete", "completed_at": "2025-06-14T10:00:01Z" },
+    { "phase": "3.recover_build_intent", "status": "blocked", "reason": "source access denied" },
+    { "phase": "4.implementation_inventory", "status": "blocked", "reason": "source access denied" },
+    { "phase": "5.requirement_to_implementation_diff", "status": "blocked", "reason": "source access denied" },
+    { "phase": "6.static_inspection", "status": "blocked", "reason": "source access denied" },
+    { "phase": "7.first_path_verification", "status": "blocked", "reason": "source access denied" },
+    { "phase": "8.second_path_verification", "status": "blocked", "reason": "source access denied" },
+    { "phase": "9.negative_testing", "status": "blocked", "reason": "source access denied" },
+    { "phase": "10.boundary_testing", "status": "blocked", "reason": "source access denied" },
+    { "phase": "11.failure_injection", "status": "blocked", "reason": "source access denied" },
+    { "phase": "12.bug_classification", "status": "not_applicable", "reason": "source access denied" },
+    { "phase": "13.bug_hop", "status": "not_applicable", "reason": "source access denied" },
+    { "phase": "14.fix", "status": "not_applicable", "reason": "source access denied" },
+    { "phase": "15.original_failure_retest", "status": "not_applicable", "reason": "source access denied" },
+    { "phase": "16.adjacent_failure_retest", "status": "not_applicable", "reason": "source access denied" },
+    { "phase": "17.regression_test", "status": "not_applicable", "reason": "source access denied" },
+    { "phase": "18.update_raidtraps", "status": "not_applicable", "reason": "source access denied" },
+    { "phase": "19.completion_gate", "status": "complete", "completed_at": "2025-06-14T10:00:02Z" },
+    { "phase": "20.execution_receipt", "status": "complete", "completed_at": "2025-06-14T10:00:02Z" }
+  ],
+  "test_results": [],
+  "verification_pairs": [],
+  "bug_findings": [],
+  "bug_hop_graphs": [],
+  "fix_records": [],
+  "regression_results": [],
+  "raidtraps_touched": [],
+  "completion_gate": {
+    "gate_id": "GATE-2025-06-14-0007",
+    "evaluated_at": "2025-06-14T10:00:02Z",
+    "source_access_granted": false,
+    "all_surfaces_double_verified": false,
+    "no_open_bugs": true,
+    "all_fixes_retested": true,
+    "regression_green": false,
+    "evidence_current": true,
+    "sample_mode": false,
+    "raidtraps_updated": false,
+    "result": "RAIDSPRAY_DENIED",
+    "blocking_reasons": ["SOURCE_CODE_UNAVAILABLE"]
+  },
+  "terminal_state": "RAIDSPRAY_DENIED",
+  "evidence_hashes": {
+    "source_access_decision": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "recovery_state": {
+    "run_id": "rs-2025-06-14-0007",
+    "resume_index": 0,
+    "updated_at": "2025-06-14T10:00:02Z",
+    "completed_phases": [1, 2, 19, 20],
+    "pending_phases": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18],
+    "invalidated_evidence": [],
+    "open_bugs": [],
+    "last_green_evidence_hashes": {},
+    "next_required_action": "re-authorize workspace roots (workspace_root and authorized_source_roots) and re-invoke raidspray with a new run_id"
+  },
+  "receipt_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}

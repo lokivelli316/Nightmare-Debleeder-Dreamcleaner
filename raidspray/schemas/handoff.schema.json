@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raid.family/schemas/raidspray/handoff.schema.json",
+  "title": "raidspray cross-agent handoff",
+  "description": "Preserves state between agents across an interrupted or delegated audit.",
+  "type": "object",
+  "required": [
+    "handoff_id", "from_agent_role", "to_agent_role", "run_id",
+    "preserved_scope", "preserved_findings", "unresolved_uncertainty",
+    "completed_phases", "invalidated_evidence", "traps_touched",
+    "fixes_applied", "next_required_action", "created_at"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "handoff_id": { "type": "string", "minLength": 1 },
+    "from_agent_role": { "type": "string", "enum": ["builder_self", "reviewer", "ci_gate", "router"] },
+    "to_agent_role": { "type": "string", "enum": ["builder_self", "reviewer", "ci_gate", "router"] },
+    "run_id": { "type": "string" },
+    "preserved_scope": { "$ref": "scope.schema.json" },
+    "preserved_findings": {
+      "type": "array",
+      "items": { "$ref": "bug-finding.schema.json" }
+    },
+    "unresolved_uncertainty": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["surface", "question", "provenance"],
+        "additionalProperties": false,
+        "properties": {
+          "surface": { "type": "string" },
+          "question": { "type": "string" },
+          "provenance": { "type": "string", "enum": ["INFERRED", "HEURISTIC", "UNVERIFIED"] },
+          "suggested_next_action": { "type": "string" }
+        }
+      }
+    },
+    "completed_phases": {
+      "type": "array", "items": { "type": "integer", "minimum": 1, "maximum": 20 }
+    },
+    "invalidated_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["evidence_hash", "reason"],
+        "additionalProperties": false,
+        "properties": {
+          "evidence_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "traps_touched": {
+      "type": "array", "items": { "type": "string", "pattern": "^TRAP-\\d{4}$" }
+    },
+    "fixes_applied": {
+      "type": "array", "items": { "$ref": "fix-record.schema.json" }
+    },
+    "next_required_action": { "type": "string", "minLength": 1 },
+    "created_at": { "type": "string", "format": "date-time" },
+    "handoff_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+  }
+}

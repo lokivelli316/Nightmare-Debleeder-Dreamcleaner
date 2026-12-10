@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raid.family/schemas/raidspray/test-result.schema.json",
+  "title": "raidspray test result",
+  "type": "object",
+  "required": ["test_id", "kind", "status", "started_at", "finished_at", "command", "evidence_hash"],
+  "additionalProperties": false,
+  "properties": {
+    "test_id": { "type": "string", "minLength": 1 },
+    "kind": { "type": "string", "enum": ["primary", "second_path", "negative", "boundary", "failure_injection", "bug_hop_probe", "original_retest", "neighbor_retest", "regression"] },
+    "verification_path": { "type": "string" },
+    "second_path_of": { "type": "string" },
+    "status": { "type": "string", "enum": ["pass", "fail", "skip", "error", "not_run"] },
+    "started_at": { "type": "string", "format": "date-time" },
+    "finished_at": { "type": "string", "format": "date-time" },
+    "command": { "type": "string" },
+    "exit_code": { "type": "integer" },
+    "stdout_tail": { "type": "string" },
+    "stderr_tail": { "type": "string" },
+    "asserts_observed": {
+      "type": "array", "default": [],
+      "items": { "type": "string" }
+    },
+    "target_source_hashes": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+    },
+    "evidence_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "notes": { "type": "string" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "const": "second_path" } } },
+      "then": { "required": ["second_path_of", "verification_path"] }
+    }
+  ]
+}

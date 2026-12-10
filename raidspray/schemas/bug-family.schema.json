@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raid.family/schemas/raidspray/bug-family.schema.json",
+  "title": "raidspray bug family",
+  "type": "object",
+  "required": ["family_id", "root_cause", "shared_mechanism", "member_bug_ids"],
+  "additionalProperties": false,
+  "properties": {
+    "family_id": { "type": "string", "pattern": "^FAM-[A-Z0-9-]+$" },
+    "root_cause": { "type": "string", "minLength": 1 },
+    "shared_mechanism": { "type": "string", "minLength": 1 },
+    "member_bug_ids": {
+      "type": "array", "minItems": 1,
+      "items": { "type": "string" }
+    },
+    "family_signature": { "type": "string", "minLength": 1 },
+    "affected_component_family": {
+      "type": "array", "default": [],
+      "items": { "type": "string" }
+    },
+    "raidtrap_id": { "type": "string", "pattern": "^TRAP-\\d{4}$" }
+  }
+}

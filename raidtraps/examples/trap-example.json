@@ -1,0 +1,83 @@
+{
+  "trap_id": "TRAP-0001",
+  "title": "PATCH /invoices/:id missing owner authorization guard",
+  "bug_family": ["permission_auth", "ui_backend_wiring"],
+  "root_cause": "PATCH handler on /invoices/:id fails to call require_owner_guard, whereas sibling PUT/DELETE/GET do. Guard is wired per-handler rather than per-router, so any new handler can silently omit it.",
+  "affected_components": [
+    "src/billing/invoice_controller.py",
+    "src/billing/router.py"
+  ],
+  "severity": "high",
+  "impact": "Any authenticated user can mutate another user's invoice via PATCH.",
+  "origin": "deterministic",
+  "reproduction": "As user B, PATCH /invoices/<id owned by A> with body {\"total\": 0}",
+  "expected": "403 Forbidden",
+  "observed": "200 OK; invoice mutated",
+  "evidence": [
+    { "kind": "test_result", "ref": "T-HOP-INVOICE-UPDATE-AUTH", "at": "2025-06-14T11:12:40Z" },
+    { "kind": "receipt_hash", "ref": "6666666666666666666666666666666666666666666666666666666666666666" }
+  ],
+  "source_locations": [
+    { "file": "src/billing/invoice_controller.py", "line": 142, "symbol": "patch_invoice" }
+  ],
+  "history_source_locations": [
+    {
+      "file": "app/billing/controllers.py",
+      "line": 118,
+      "symbol": "patch_invoice",
+      "moved_to": "src/billing/invoice_controller.py",
+      "recorded_at": "2025-03-01T08:00:00Z",
+      "run_id": "rs-2025-03-01-0001"
+    }
+  ],
+  "shared_mechanism": "shared_guard",
+  "likely_sibling_locations": [
+    "src/billing/invoice_controller.py::put_invoice",
+    "src/billing/invoice_controller.py::delete_invoice",
+    "src/billing/invoice_controller.py::get_invoice"
+  ],
+  "bug_hop_search_history": [
+    { "graph_id": "HOP-2025-06-14-0008", "run_id": "rs-2025-06-14-0008", "at": "2025-06-14T11:13:00Z" }
+  ],
+  "fix_history": [
+    {
+      "fix_id": "FIX-2025-06-14-0008",
+      "run_id": "rs-2025-06-14-0008",
+      "applied_at": "2025-06-14T11:20:00Z",
+      "receipt_hash": "6666666666666666666666666666666666666666666666666666666666666666",
+      "summary": "add require_owner_guard(invoice, request.user) at top of patch_invoice; move guard into router-level dependency for /invoices/:id/*"
+    }
+  ],
+  "original_failure_retest": {
+    "test_id": "T-ORIGINAL-RETEST-UPDATE-AUTH",
+    "status": "pass",
+    "run_id": "rs-2025-06-14-0008",
+    "at": "2025-06-14T11:23:10Z",
+    "evidence_hash": "2222222222222222222222222222222222222222222222222222222222222222"
+  },
+  "neighbor_retest": {
+    "test_ids": ["T-NEIGHBOR-RETEST-UPDATE-AUTH", "T-NEIGHBOR-RETEST-PUT-AUTH", "T-NEIGHBOR-RETEST-DELETE-AUTH"],
+    "status": "pass",
+    "run_id": "rs-2025-06-14-0008",
+    "at": "2025-06-14T11:25:00Z",
+    "evidence_hash": "3333333333333333333333333333333333333333333333333333333333333333"
+  },
+  "regression_added": ["T-REGRESSION-INVOICE-AUTH"],
+  "false_positive_history": [],
+  "last_verified_commit": "9f2b3c1d",
+  "last_verified_version": "0.9.4",
+  "run_ids": ["rs-2025-03-01-0001", "rs-2025-06-14-0008"],
+  "timestamps": {
+    "created_at": "2025-03-01T08:15:00Z",
+    "updated_at": "2025-06-14T11:30:30Z",
+    "last_verified_at": "2025-06-14T11:30:30Z"
+  },
+  "uncertainty": {
+    "level": "low",
+    "note": "guard omission reproduced and fix verified by retest + regression"
+  },
+  "state": "RESOLVED",
+  "supersedes": [],
+  "superseded_by": null,
+  "possible_relatives": []
+}

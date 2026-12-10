@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raid.family/schemas/raidspray/scope.schema.json",
+  "title": "raidspray scope",
+  "type": "object",
+  "required": ["mode", "included_scope", "excluded_scope", "selection_basis"],
+  "additionalProperties": false,
+  "properties": {
+    "mode": { "type": "string", "enum": ["full", "sample"] },
+    "included_scope": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["kind", "value"],
+        "additionalProperties": false,
+        "properties": {
+          "kind": { "type": "string", "enum": ["file", "directory", "component", "test_surface", "runtime_surface", "build_artifact"] },
+          "value": { "type": "string", "minLength": 1 },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        }
+      }
+    },
+    "excluded_scope": {
+      "type": "array", "default": [],
+      "items": {
+        "type": "object",
+        "required": ["value", "reason"],
+        "additionalProperties": false,
+        "properties": {
+          "kind": { "type": "string", "enum": ["file", "directory", "component", "test_surface", "runtime_surface", "third_party_service", "build_artifact"] },
+          "value": { "type": "string", "minLength": 1 },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "not_in_authorized_roots",
+              "external_dependency_out_of_scope",
+              "forbidden_target",
+              "sample_exclusion",
+              "untestable_in_current_env",
+              "user_declared"
+            ]
+          },
+          "detail": { "type": "string" }
+        }
+      }
+    },
+    "selection_basis": {
+      "type": "string",
+      "enum": [
+        "full_tree",
+        "full_test_suite",
+        "sample_by_risk",
+        "sample_by_acceptance_claim",
+        "sample_by_trap_family",
+        "user_declared"
+      ]
+    },
+    "coverage_limitations": {
+      "type": "array", "default": [],
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "notes": { "type": "string" }
+  }
+}

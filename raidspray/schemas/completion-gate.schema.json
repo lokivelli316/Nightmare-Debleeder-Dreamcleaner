@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raid.family/schemas/raidspray/completion-gate.schema.json",
+  "title": "raidspray completion gate",
+  "type": "object",
+  "required": [
+    "gate_id", "evaluated_at", "source_access_granted",
+    "all_surfaces_double_verified", "no_open_bugs",
+    "all_fixes_retested", "regression_green",
+    "evidence_current", "sample_mode",
+    "raidtraps_updated", "result"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "gate_id": { "type": "string", "pattern": "^GATE-[A-Z0-9-]+$" },
+    "evaluated_at": { "type": "string", "format": "date-time" },
+    "source_access_granted": { "type": "boolean" },
+    "all_surfaces_double_verified": { "type": "boolean" },
+    "no_open_bugs": { "type": "boolean" },
+    "all_fixes_retested": { "type": "boolean" },
+    "regression_green": { "type": "boolean" },
+    "evidence_current": { "type": "boolean" },
+    "sample_mode": { "type": "boolean" },
+    "raidtraps_updated": { "type": "boolean" },
+    "result": {
+      "type": "string",
+      "enum": [
+        "PASS", "PASS_SAMPLED", "HOLD_BUGS_FOUND", "HOLD_FIX_UNVERIFIED",
+        "HOLD_REGRESSION", "HOLD_INCOMPLETE_SCOPE", "HOLD_UNTESTABLE",
+        "RAIDSPRAY_DENIED"
+      ]
+    },
+    "blocking_reasons": {
+      "type": "array", "default": [],
+      "items": { "type": "string", "minLength": 1 }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "sample_mode": { "const": true } } },
+      "then": { "properties": { "result": { "not": { "const": "PASS" } } } }
+    },
+    {
+      "if": { "properties": { "result": { "const": "PASS" } } },
+      "then": {
+        "properties": {
+          "source_access_granted": { "const": true },
+          "all_surfaces_double_verified": { "const": true },
+          "no_open_bugs": { "const": true },
+          "all_fixes_retested": { "const": true },
+          "regression_green": { "const": true },
+          "evidence_current": { "const": true },
+          "sample_mode": { "const": false },
+          "raidtraps_updated": { "const": true }
+        }
+      }
+    }
+  ]
+}

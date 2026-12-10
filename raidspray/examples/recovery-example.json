@@ -1,0 +1,19 @@
+{
+  "run_id": "rs-2025-06-14-0010",
+  "resume_index": 1,
+  "updated_at": "2025-06-14T13:45:00Z",
+  "completed_phases": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+  "pending_phases": [14, 15, 16, 17, 18, 19, 20],
+  "invalidated_evidence": [
+    {
+      "evidence_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "reason": "source_changed_after_verification",
+      "detail": "invoice_controller.py changed after primary verification; primary PASS invalidated"
+    }
+  ],
+  "open_bugs": ["BUG-AUTH-001"],
+  "last_green_evidence_hashes": {
+    "/repo/src/billing/invoice_repo.py": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+  },
+  "next_required_action": "re-run phase 7 (primary verification) against current invoice_controller.py hash, then phase 8 (independent second-path). Resume fix at phase 14 only after both reruns are green."
+}

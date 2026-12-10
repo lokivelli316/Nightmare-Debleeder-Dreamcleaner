@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raid.family/schemas/raidtraps/manifest.schema.json",
+  "title": "raidtraps manifest (materialized view)",
+  "type": "object",
+  "required": ["schema_version", "generated_at", "source_head", "traps", "indexes"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "source_head": {
+      "type": "object",
+      "required": ["commit"],
+      "additionalProperties": false,
+      "properties": {
+        "commit": { "type": "string", "minLength": 1 },
+        "branch": { "type": "string" }
+      }
+    },
+    "traps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["trap_id", "title", "state", "bug_family", "affected_components", "severity", "updated_at"],
+        "additionalProperties": false,
+        "properties": {
+          "trap_id": { "type": "string", "pattern": "^TRAP-\\d{4}$" },
+          "title": { "type": "string" },
+          "state": {
+            "type": "string",
+            "enum": ["ACTIVE", "RESOLVED", "SUPERSEDED", "RETIRED", "FALSE_POSITIVE", "STALE_REVERIFY", "UNKNOWN"]
+          },
+          "bug_family": { "type": "array", "items": { "type": "string" } },
+          "affected_components": { "type": "array", "items": { "type": "string" } },
+          "severity": { "type": "string", "enum": ["critical", "high", "medium", "low", "info"] },
+          "updated_at": { "type": "string", "format": "date-time" }
+        }
+      }
+    },
+    "indexes": {
+      "type": "object",
+      "required": ["by_state", "by_component", "by_shared_mechanism"],
+      "additionalProperties": false,
+      "properties": {
+        "by_state": {
+          "type": "object",
+          "additionalProperties": { "type": "array", "items": { "type": "string", "pattern": "^TRAP-\\d{4}$" } }
+        },
+        "by_component": {
+          "type": "object",
+          "additionalProperties": { "type": "array", "items": { "type": "string", "pattern": "^TRAP-\\d{4}$" } }
+        },
+        "by_shared_mechanism": {
+          "type": "object",
+          "additionalProperties": { "type": "array", "items": { "type": "string", "pattern": "^TRAP-\\d{4}$" } }
+        }
+      }
+    },
+    "history_head": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "last_event_id": { "type": "string" },
+        "last_event_at": { "type": "string", "format": "date-time" },
+        "line_count": { "type": "integer", "minimum": 0 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    }
+  }
+}

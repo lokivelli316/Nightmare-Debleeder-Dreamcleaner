@@ -1,0 +1,64 @@
+{
+  "trap_id": "TRAP-0042",
+  "title": "Absolute path used where relative expected in asset loader",
+  "bug_family": ["path_filesystem"],
+  "root_cause": "asset_loader() joined base_dir with an absolute path; os.path.join drops base when second arg is absolute",
+  "affected_components": ["src/rendering/assets.py"],
+  "severity": "medium",
+  "impact": "Assets outside repo root could be silently loaded, and assets inside repo root were not found when base_dir differed from cwd",
+  "origin": "deterministic",
+  "reproduction": "asset_loader('/tmp/base', '/etc/passwd') returns '/etc/passwd'",
+  "expected": "raise or return '/tmp/base/etc/passwd' depending on policy",
+  "observed": "/etc/passwd",
+  "evidence": [
+    { "kind": "test_result", "ref": "T-2025-02-10-ASSET-PATH", "at": "2025-02-10T09:00:00Z" }
+  ],
+  "source_locations": [
+    { "file": "src/rendering/asset_io.py", "line": 51, "symbol": "asset_loader" }
+  ],
+  "history_source_locations": [
+    {
+      "file": "renderer/assets.py",
+      "line": 88,
+      "symbol": "load_asset",
+      "moved_to": "src/rendering/asset_io.py",
+      "recorded_at": "2025-04-02T14:00:00Z",
+      "run_id": "rs-2025-04-02-0003"
+    },
+    {
+      "file": "src/rendering/asset_io.py",
+      "line": 40,
+      "symbol": "load_asset",
+      "moved_to": "src/rendering/asset_io.py",
+      "recorded_at": "2025-06-14T09:00:00Z",
+      "run_id": "rs-2025-06-14-0011"
+    }
+  ],
+  "shared_mechanism": "shared_path_logic",
+  "likely_sibling_locations": [
+    "src/rendering/asset_io.py::asset_writer",
+    "src/rendering/font_loader.py::load_font"
+  ],
+  "bug_hop_search_history": [],
+  "fix_history": [],
+  "original_failure_retest": null,
+  "neighbor_retest": null,
+  "regression_added": [],
+  "false_positive_history": [],
+  "last_verified_commit": "9f2b3c1d",
+  "last_verified_version": "0.9.4",
+  "run_ids": ["rs-2025-02-10-0001", "rs-2025-04-02-0003", "rs-2025-06-14-0011"],
+  "timestamps": {
+    "created_at": "2025-02-10T09:15:00Z",
+    "updated_at": "2025-06-14T09:00:00Z",
+    "last_verified_at": "2025-02-10T09:30:00Z"
+  },
+  "uncertainty": {
+    "level": "medium",
+    "note": "symbol renamed load_asset -> asset_loader; state set to STALE_REVERIFY after rename in 2025-06-14 run"
+  },
+  "state": "STALE_REVERIFY",
+  "supersedes": [],
+  "superseded_by": null,
+  "possible_relatives": []
+}
