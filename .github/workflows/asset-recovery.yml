@@ -1,0 +1,26 @@
+name: Assemble exact recovered zombie asset
+on:
+  push:
+    branches: [asset-recovery-20261230]
+    paths:
+      - '.asset-recovery/**'
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reassemble and verify original bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p src/debleeder/gui/assets
+          cat .asset-recovery/241718.part00 .asset-recovery/241718.part01 > src/debleeder/gui/assets/241718.mp4
+          echo '3fac34420aff6269689211f8105a97d27995525ffbe8501694002d151625b4e1  src/debleeder/gui/assets/241718.mp4' | sha256sum -c -
+          test "$(git hash-object src/debleeder/gui/assets/241718.mp4)" = 5f9654969a35d9c9a2c6b244f9572e8a44106d9e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/debleeder/gui/assets/241718.mp4
+          git commit -m "Reassemble exact original 241718.mp4"
+          git push origin HEAD:refs/heads/asset-recovery-20261230
