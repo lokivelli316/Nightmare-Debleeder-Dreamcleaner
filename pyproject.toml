@@ -45,7 +45,7 @@ package-dir = {"" = "src"}
 where = ["src"]
 
 [tool.setuptools.package-data]
-"debleeder.gui" = ["templates/*.html"]
+"debleeder.gui" = ["templates/*.html", "assets/*.mp4", "assets/*.webp", "assets/ASSET_MANIFEST.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
